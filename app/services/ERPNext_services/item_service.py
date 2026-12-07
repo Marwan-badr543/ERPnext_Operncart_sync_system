@@ -64,7 +64,7 @@ class Item:
             logger.error(f"""error in get_all_item_codes, Status code: {e.response.status_code}
                             \nResponse: {e.response.text[:500]}""", exc_info=True)                        
             raise Exception(f"""error in get_all_item_codes, Status code: {e.response.status_code}
-                            \nResponssse: {e.response.text[:500]}""") from e        
+                            \nResponse: {e.response.text[:500]}""") from e        
             
 
     async def get_item_data(self, item_code) -> dict:

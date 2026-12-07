@@ -1,0 +1,29 @@
+# secrets & runtime state (provided at runtime, never baked into the image)
+.env
+*.session
+*.session-journal
+logger.log
+*.log
+
+# local tooling
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+.github/
+.vscode/
+.idea/
+
+# not needed at runtime
+tests/
+requirements-dev.txt
+pytest.ini
+debug_functions/
+gumroad_description.txt
+test.py
+Dockerfile
+docker-compose*.yml
+.dockerignore
+db_bridge.php

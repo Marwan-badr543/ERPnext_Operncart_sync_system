@@ -1,0 +1,18 @@
+# Development: builds the image from the local Dockerfile.
+#   mkdir -p logs && touch log_session.session
+#   docker compose -f docker-compose.dev.yml up --build
+services:
+  sync-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: megahome-opencart-sync:dev
+    container_name: megahome-opencart-sync-dev
+    env_file:
+      - path: .env
+        format: raw   # keep "$" in secrets literal
+    ports:
+      - "7000:8000"
+    volumes:
+      - ./logs:/app/logs   # logger.log + rotated backups
+      - ./log_session.session:/app/log_session.session

@@ -1,0 +1,20 @@
+# Production: pulls the published image from Docker Hub.
+#   TAG=<git-sha or latest> docker compose -f docker-compose.prod.yml up -d
+services:
+  sync-api:
+    image: marwanbadr514/megahome-opencart-sync:${TAG:-latest}
+    container_name: megahome-opencart-sync
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"   # rotate Docker logs so they never fill the disk
+        max-file: "5"
+    env_file:
+      - path: .env
+        format: raw   # keep "$" in secrets literal
+    ports:
+      - "7000:8000"
+    volumes:
+      - ./logs:/app/logs   # logger.log + rotated backups
+      - ./log_session.session:/app/log_session.session

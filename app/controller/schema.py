@@ -6,7 +6,7 @@ MianPayload = Dict[str, Any]
 
 
 class UpdatePrice(BaseModel):
-    price : int
+    price : float
     price_list : str
     item_code : str
     
